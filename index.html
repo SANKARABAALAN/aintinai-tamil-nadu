@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aintinai: One State, Five Worlds — Tamil Nadu Travel Vlog</title>
+  <meta name="description" content="A Sangam-inspired travel vlog journey across Tamil Nadu's five poetic landscapes: Kurinji, Mullai, Marutham, Neithal, and Palai.">
+
+  <!-- Google Fonts including Tamil script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Dynamic ambient sky backdrop -->
+  <div id="ambient-sky" class="ambient-sky" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Fixed Glass Navbar -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a href="#hero" class="brand">
+        <span class="brand-mark" aria-hidden="true">❖</span>
+        <span class="brand-text" data-en="Aintinai" data-ta="ஐந்திணை">Aintinai</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-menu" id="nav-menu">
+        <a href="#chapters" class="nav-link" data-en="Five Worlds" data-ta="ஐந்திணை">Five Worlds</a>
+        <a href="#map-section" class="nav-link" data-en="Map" data-ta="வரைபடம்">Map</a>
+        <a href="#food-section" class="nav-link" data-en="Food" data-ta="உணவு">Food</a>
+        <a href="#planner-section" class="nav-link" data-en="Planner" data-ta="பயணத் திட்டம்">Planner</a>
+        <a href="#quiz-section" class="nav-link" data-en="Quiz" data-ta="வினாடி வினா">Quiz</a>
+        <a href="#vlogs-section" class="nav-link" data-en="Vlogs" data-ta="காணொளி">Vlogs</a>
+        <a href="#passport-section" class="nav-link">
+          <span data-en="Passport" data-ta="கடவுச்சீட்டு">Passport</span>
+          <span id="nav-stamp-count" class="badge-count">0/7</span>
+        </a>
+      </div>
+
+      <div class="nav-controls">
+        <button id="lang-toggle" class="icon-pill" type="button" title="Switch English / Tamil headings" aria-label="Switch language">தமிழ்</button>
+        <button id="theme-toggle" class="icon-pill" type="button" title="Toggle dark and light mode" aria-label="Toggle color theme">☀️</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero" class="hero">
+      <div class="hero-slides" id="hero-slides" aria-hidden="true"></div>
+      <div class="hero-night-overlay" id="hero-night-overlay" aria-hidden="true"></div>
+
+      <!-- Drifting clouds -->
+      <div class="clouds" aria-hidden="true">
+        <span class="cloud c1"></span>
+        <span class="cloud c2"></span>
+        <span class="cloud c3"></span>
+      </div>
+
+      <div class="hero-content">
+        <span class="eyebrow glass-pill" data-en="Sangam Travel Vlog · Tamil Nadu" data-ta="சங்க காலப் பயணக் குறிப்பு · தமிழ்நாடு">Sangam Travel Vlog · Tamil Nadu</span>
+        <h1 class="hero-title">
+          <span data-en="Aintinai:" data-ta="ஐந்திணை:">Aintinai:</span>
+          <em data-en="One State, Five Worlds" data-ta="ஒரு மாநிலம், ஐந்து உலகங்கள்">One State, Five Worlds</em>
+        </h1>
+        <p class="hero-lead">Journey from misty Nilgiri peaks and wild emerald forests to golden Chola shrines, sunset coasts, and the quiet sandbar at Dhanushkodi.</p>
+
+        <div class="hero-actions">
+          <a href="#chapters" class="pill-btn accent-btn magnetic">Begin the Journey →</a>
+          <a href="#quiz-section" class="pill-btn ghost-btn magnetic">Which Thinai Are You?</a>
+        </div>
+
+        <!-- Day-to-night slider -->
+        <div class="daynight-bar glass-panel">
+          <label for="daynight-slider">☀️ <span class="sr-only">Day to night sky slider</span></label>
+          <input type="range" id="daynight-slider" min="0" max="100" value="35" aria-label="Adjust hero lighting from day to night">
+          <span aria-hidden="true">🌙</span>
+          <span id="daynight-label" class="daynight-label">Golden Dusk</span>
+        </div>
+
+        <!-- Animated stat counters -->
+        <div class="hero-stats">
+          <div class="stat-card glass-panel">
+            <strong class="counter" data-target="5">0</strong>
+            <span data-en="Sangam Thinais" data-ta="ஐந்திணைகள்">Sangam Thinais</span>
+          </div>
+          <div class="stat-card glass-panel">
+            <strong class="counter" data-target="7">0</strong>
+            <span data-en="Destinations" data-ta="இடங்கள்">Destinations</span>
+          </div>
+          <div class="stat-card glass-panel">
+            <strong class="counter" data-target="27">0</strong>
+            <span data-en="Real CC Photos" data-ta="புகைப்படங்கள்">Real CC Photos</span>
+          </div>
+          <div class="stat-card glass-panel">
+            <strong class="counter" data-target="6">0</strong>
+            <span data-en="Iconic Foods" data-ta="உணவுகள்">Iconic Foods</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Morphing wave divider -->
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+          <path class="wave-morph" d="M0,45 C320,110 640,0 960,65 C1200,110 1350,55 1440,35 L1440,110 L0,110 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ================= THINAI FILTER + CURVED BUS ROUTE ================= -->
+    <section id="chapters" class="section journey-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="The Five Landscapes" data-ta="ஐந்து நிலங்கள்">The Five Landscapes</span>
+          <h2 data-en="Scroll Through Five Living Worlds" data-ta="ஐந்து உலகங்கள் வழியே பயணம்">Scroll Through Five Living Worlds</h2>
+          <p class="section-sub">Colors and atmosphere gently shift as you move from Kurinji mountains down to the Palai shore. Click any destination to read the full diary entry or collect its Passport stamp.</p>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="filter-bar glass-panel reveal">
+          <div class="filter-pills" id="thinai-filters" role="group" aria-label="Filter destinations by Thinai">
+            <button class="filter-pill active" data-filter="all" type="button">All (7)</button>
+            <button class="filter-pill" data-filter="kurinji" type="button">Kurinji</button>
+            <button class="filter-pill" data-filter="mullai" type="button">Mullai</button>
+            <button class="filter-pill" data-filter="marutham" type="button">Marutham</button>
+            <button class="filter-pill" data-filter="neithal" type="button">Neithal</button>
+            <button class="filter-pill" data-filter="palai" type="button">Palai</button>
+          </div>
+          <div class="search-wrap">
+            <input type="search" id="dest-search" placeholder="Search places, culture, food…" aria-label="Search destinations">
+          </div>
+        </div>
+
+        <!-- Curved journey route with scrolling bus -->
+        <div class="route-tracker glass-panel" aria-hidden="true">
+          <div class="route-label">
+            <span>🚌 On the Road</span>
+            <strong id="active-thinai-name">Kurinji · குறிஞ்சி</strong>
+          </div>
+          <svg id="bus-route-svg" viewBox="0 0 800 90" class="bus-route-svg">
+            <path id="bus-route-path" d="M 35 60 C 160 10, 260 85, 400 45 C 540 5, 640 85, 765 35" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+            <path id="bus-route-progress" d="M 35 60 C 160 10, 260 85, 400 45 C 540 5, 640 85, 765 35" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+            <!-- Waypoint dots -->
+            <circle cx="35" cy="60" r="6" fill="#a78bfa"/>
+            <circle cx="215" cy="44" r="6" fill="#5eead4"/>
+            <circle cx="400" cy="45" r="6" fill="#fbbf24"/>
+            <circle cx="585" cy="47" r="6" fill="#fb7185"/>
+            <circle cx="765" cy="35" r="6" fill="#f59e0b"/>
+            <!-- Moving bus group -->
+            <g id="route-bus" transform="translate(35,60)">
+              <rect x="-15" y="-12" width="30" height="16" rx="5" fill="#fbbf24" stroke="#1e1b4b" stroke-width="2"/>
+              <rect x="-10" y="-9" width="7" height="6" rx="1.5" fill="#e0f2fe"/>
+              <rect x="-1" y="-9" width="7" height="6" rx="1.5" fill="#e0f2fe"/>
+              <circle cx="-8" cy="5" r="3.5" fill="#0f172a"/>
+              <circle cx="8" cy="5" r="3.5" fill="#0f172a"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Five Thinai chapter containers rendered dynamically -->
+        <div id="thinai-chapters" class="thinai-chapters"></div>
+        <p id="no-search-results" class="empty-note" hidden>No destinations matched your search. Try clearing the filter.</p>
+      </div>
+    </section>
+
+    <div class="wave-divider flipped" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path class="wave-morph" d="M0,40 C380,95 920,5 1440,60 L1440,100 L0,100 Z"></path>
+      </svg>
+    </div>
+
+    <!-- ================= INTERACTIVE SVG MAP ================= -->
+    <section id="map-section" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="Interactive Atlas" data-ta="வரைபடப் பயணம்">Interactive Atlas</span>
+          <h2 data-en="Explore Tamil Nadu by Pin" data-ta="தமிழ்நாடு வரைபடம்">Explore Tamil Nadu by Pin</h2>
+          <p class="section-sub">An illustrative map of Tamil Nadu. Click any glowing pin to preview its landscape, diary note, and stamp status.</p>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-card glass-panel reveal">
+            <svg viewBox="0 0 340 465" class="tn-map-svg" role="img" aria-label="Illustrative map of Tamil Nadu with clickable destination pins">
+              <defs>
+                <linearGradient id="tnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(167,139,250,0.28)"/>
+                  <stop offset="50%" stop-color="rgba(94,234,212,0.22)"/>
+                  <stop offset="100%" stop-color="rgba(251,113,133,0.28)"/>
+                </linearGradient>
+              </defs>
+              <!-- Simplified illustrative Tamil Nadu silhouette -->
+              <path class="tn-outline" d="M168 38 L225 48 L272 72 L262 118 L244 176 L236 226 L238 272 L222 308 L246 340 L212 362 L176 392 L134 432 L114 404 L98 352 L112 292 L84 244 L76 186 L68 134 L106 96 L138 62 Z" fill="url(#tnGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Scenic dashed route connecting the 7 pins -->
+              <path d="M98 162 L82 136 L214 228 L158 312 L254 112 L130 422 L234 344" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="5 5"/>
+              <g id="map-pins"></g>
+            </svg>
+          </div>
+
+          <div class="map-preview glass-panel reveal" id="map-preview" aria-live="polite">
+            <p class="eyebrow">Select a Pin</p>
+            <h3>Ooty · Kurinji</h3>
+            <p>Click any marker on the map to inspect its photo, culture note, and collect its passport stamp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BANANA-LEAF FOOD EXPLORER ================= -->
+    <section id="food-section" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="Flavours of the Five Lands" data-ta="ஐந்திணை உணவுகள்">Flavours of the Five Lands</span>
+          <h2 data-en="Banana-Leaf Food Explorer" data-ta="வாழை இலை உணவு உலா">Banana-Leaf Food Explorer</h2>
+          <p class="section-sub">Click any dish arranged on the leaf to savour its story, region, and approximate street/restaurant price range.</p>
+        </div>
+
+        <div class="banana-leaf reveal">
+          <div class="leaf-vein" aria-hidden="true"></div>
+          <div class="food-grid" id="food-grid"></div>
+        </div>
+
+        <div id="food-detail" class="food-detail glass-panel reveal" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= TRIP PLANNER ================= -->
+    <section id="planner-section" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="Plan Your Loop" data-ta="பயணத் திட்டம்">Plan Your Loop</span>
+          <h2 data-en="Smart Day-by-Day Trip Planner" data-ta="நாள்வாரியான பயணத் திட்டமிடுபவர்">Smart Day-by-Day Trip Planner</h2>
+          <p class="section-sub">Pick your travel length, style, and favourite stops. All costs shown are clearly <strong>approximate estimates</strong> for planning.</p>
+        </div>
+
+        <div class="planner-grid">
+          <form id="planner-form" class="glass-panel planner-form reveal">
+            <div class="field">
+              <label for="trip-days">Number of Days: <strong id="trip-days-val">5</strong></label>
+              <input type="range" id="trip-days" min="2" max="10" value="5">
+            </div>
+            <div class="field">
+              <label for="trip-style">Travel Style</label>
+              <select id="trip-style">
+                <option value="0.8">Budget Backpacker (buses & homestays)</option>
+                <option value="1.0" selected>Comfort Explorer (standard stays)</option>
+                <option value="1.65">Boutique / Family (private car & resorts)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="trip-travelers">Travelers</label>
+              <input type="number" id="trip-travelers" min="1" max="12" value="2">
+            </div>
+            <fieldset class="field">
+              <legend>Include Thinais</legend>
+              <div class="check-pills" id="planner-thinais">
+                <label><input type="checkbox" value="kurinji" checked> Kurinji</label>
+                <label><input type="checkbox" value="mullai" checked> Mullai</label>
+                <label><input type="checkbox" value="marutham" checked> Marutham</label>
+                <label><input type="checkbox" value="neithal" checked> Neithal</label>
+                <label><input type="checkbox" value="palai"> Palai</label>
+              </div>
+            </fieldset>
+            <button type="submit" class="pill-btn accent-btn magnetic">Build Itinerary ✨</button>
+          </form>
+
+          <div id="planner-output" class="glass-panel planner-output reveal" aria-live="polite">
+            <p class="muted">Adjust your preferences and click <strong>Build Itinerary</strong> to generate a day-by-day route and approximate budget.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHICH THINAI QUIZ ================= -->
+    <section id="quiz-section" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="Personality Match" data-ta="உங்கள் திணை எது?">Personality Match</span>
+          <h2 data-en="Which Thinai Are You?" data-ta="நீங்கள் எந்த திணை?">Which Thinai Are You?</h2>
+          <p class="section-sub">Answer 5 quick questions to discover your Sangam landscape twin.</p>
+        </div>
+
+        <div id="quiz-box" class="glass-panel quiz-box reveal"></div>
+      </div>
+    </section>
+
+    <!-- ================= POSTCARD MAKER ================= -->
+    <section id="postcard-section" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="Souvenir Studio" data-ta="அஞ்சலட்டை உருவாக்கி">Souvenir Studio</span>
+          <h2 data-en="Design & Download a Postcard" data-ta="அஞ்சலட்டை பதிவிறக்கம்">Design & Download a Postcard</h2>
+          <p class="section-sub">Choose any verified photo, add your note, and download a keepsake PNG generated right in your browser.</p>
+        </div>
+
+        <div class="postcard-grid">
+          <div class="glass-panel postcard-controls reveal">
+            <div class="field">
+              <label for="pc-photo">Choose Photo</label>
+              <select id="pc-photo"></select>
+            </div>
+            <div class="field">
+              <label for="pc-title">Stamp Title</label>
+              <input type="text" id="pc-title" maxlength="32" value="Greetings from Tamil Nadu">
+            </div>
+            <div class="field">
+              <label for="pc-message">Your Message</label>
+              <textarea id="pc-message" rows="3" maxlength="120">Chasing mist, temples, and salt wind across the five Sangam worlds.</textarea>
+            </div>
+            <div class="field">
+              <label for="pc-from">Signed By</label>
+              <input type="text" id="pc-from" maxlength="28" value="Aintinai Explorer">
+            </div>
+            <button id="pc-download" type="button" class="pill-btn accent-btn magnetic">Download Postcard (PNG)</button>
+            <p class="tiny-note">Note: When opened offline via <code>file://</code>, some browsers restrict canvas export of local images. Works smoothly on GitHub Pages / HTTP server; we also show a clear tip if blocked.</p>
+          </div>
+
+          <div class="glass-panel postcard-preview-wrap reveal">
+            <canvas id="postcard-canvas" width="900" height="580" aria-label="Postcard live preview canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VLOG VIDEO SECTION ================= -->
+    <section id="vlogs-section" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="Video Diaries" data-ta="பயணக் காணொளிகள்">Video Diaries</span>
+          <h2 data-en="Aintinai Vlog Episodes" data-ta="காணொளித் தொடர்">Aintinai Vlog Episodes</h2>
+          <p class="section-sub">Watch embedded travel episodes or swap in your own YouTube Video ID anytime (saved in your browser).</p>
+        </div>
+
+        <div class="vlog-grid" id="vlog-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= TRAVEL PASSPORT & CERTIFICATE ================= -->
+    <section id="passport-section" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="Collector’s Log" data-ta="பயணக் கடவுச்சீட்டு">Collector’s Log</span>
+          <h2 data-en="Your Aintinai Travel Passport" data-ta="உங்கள் பயணக் கடவுச்சீட்டு">Your Aintinai Travel Passport</h2>
+          <p class="section-sub">Collect all 7 destination stamps (saved in <code>localStorage</code>) to unlock your downloadable Explorer Certificate.</p>
+        </div>
+
+        <div class="glass-panel passport-panel reveal">
+          <div class="passport-top">
+            <div>
+              <h3>Stamps Collected: <span id="passport-count">0</span> / 7</h3>
+              <div class="progress-track"><div id="passport-bar" class="progress-fill"></div></div>
+            </div>
+            <div class="passport-actions">
+              <button id="cert-name-btn" class="pill-btn ghost-btn small-btn" type="button">Edit Name</button>
+              <button id="stamp-all-demo" class="pill-btn ghost-btn small-btn" type="button" title="Quick helper for classroom demo">Demo: Stamp All</button>
+              <button id="reset-passport" class="pill-btn ghost-btn small-btn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="stamp-grid" id="stamp-grid"></div>
+
+          <div class="cert-box" id="cert-box">
+            <canvas id="cert-canvas" width="900" height="540" aria-label="Travel Explorer Certificate preview"></canvas>
+            <button id="cert-download" class="pill-btn accent-btn magnetic" type="button" disabled>Download Certificate (Collect all 7 stamps)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT FORM ================= -->
+    <section id="contact-section" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="Say Vanakkam" data-ta="வணக்கம்">Say Vanakkam</span>
+          <h2 data-en="Send a Travel Note" data-ta="தொடர்பு கொள்ள">Send a Travel Note</h2>
+          <p class="section-sub">Demo client-side validated form—no messages leave your browser.</p>
+        </div>
+
+        <form id="contact-form" class="glass-panel contact-form reveal" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="c-name">Full Name *</label>
+              <input type="text" id="c-name" placeholder="e.g., Kavya Natarajan" required>
+              <small class="err-msg" id="err-name"></small>
+            </div>
+            <div class="field">
+              <label for="c-email">Email Address *</label>
+              <input type="email" id="c-email" placeholder="you@college.edu" required>
+              <small class="err-msg" id="err-email"></small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-thinai">Favourite Thinai</label>
+            <select id="c-thinai">
+              <option value="Kurinji">Kurinji (Mountains)</option>
+              <option value="Mullai">Mullai (Forest)</option>
+              <option value="Marutham">Marutham (Farmland & Temples)</option>
+              <option value="Neithal">Neithal (Coast)</option>
+              <option value="Palai">Palai (Arid Shore)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-msg">Message * (min 15 characters)</label>
+            <textarea id="c-msg" rows="4" placeholder="Tell me which Tamil Nadu corner you want to explore next…" required></textarea>
+            <small class="err-msg" id="err-msg"></small>
+          </div>
+          <button type="submit" class="pill-btn accent-btn magnetic">Send Note (Demo)</button>
+          <p id="contact-success" class="success-msg" hidden role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 <strong>Sankarabaalan</strong>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+
+  <!-- Destination Detail Modal -->
+  <div id="detail-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card glass-panel">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close detail dialog">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo lightbox viewer">
+    <button class="lb-close" id="lb-close" type="button" aria-label="Close lightbox">✕</button>
+    <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous photo">‹</button>
+    <figure class="lb-figure">
+      <img id="lb-img" src="" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
